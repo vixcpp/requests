@@ -293,3 +293,11 @@ namespace vix::requests::http
   }
 
 } // namespace vix::requests::http
+
+namespace vix::requests
+{
+  std::string resolve_url_reference(const Url &base, std::string_view reference)
+  {
+    return http::resolve_redirect_url(base, reference);
+  }
+} // namespace vix::requests

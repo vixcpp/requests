@@ -511,6 +511,10 @@ namespace vix::requests::http
 
         response_ = Response(
             finalUrl_, head.statusCode, head.reason, head.headers, {});
+        if (options_.response_head_sink)
+        {
+          options_.response_head_sink(head.statusCode, head.headers);
+        }
         http11_ = head.version == "HTTP/1.1";
         bodyInfo_ = detect_body_info(
             head.statusCode, head.headers, expectBody_);

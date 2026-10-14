@@ -42,6 +42,9 @@ namespace vix::requests
    */
   using BodySink = std::function<void(std::span<const std::byte> chunk)>;
 
+  /** @brief Observes each parsed response head before that response's body delivery. */
+  using ResponseHeadSink = std::function<void(int statusCode, const Headers &headers)>;
+
   /**
    * @brief Basic authentication credentials.
    */
@@ -137,6 +140,9 @@ namespace vix::requests
      * being accumulated in the returned Response.
      */
     BodySink body_sink;
+
+    /** @brief Optional callback invoked after response headers and before body bytes. */
+    ResponseHeadSink response_head_sink;
 
     /**
      * @brief Checks whether redirects are enabled.

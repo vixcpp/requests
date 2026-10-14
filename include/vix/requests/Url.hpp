@@ -192,6 +192,10 @@ namespace vix::requests
    */
   [[nodiscard]] Url parse_url(std::string_view value);
 
+  /** @brief Resolves an absolute or relative URL reference against a base URL. */
+  [[nodiscard]] std::string resolve_url_reference(
+    const Url &base, std::string_view reference);
+
   /**
    * @brief Appends a query string to an existing URL string.
    *

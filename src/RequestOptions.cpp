@@ -126,6 +126,11 @@ namespace vix::requests
       merged.body_sink = overrideOptions.body_sink;
     }
 
+    if (overrideOptions.response_head_sink)
+    {
+      merged.response_head_sink = overrideOptions.response_head_sink;
+    }
+
     return merged;
   }
 
