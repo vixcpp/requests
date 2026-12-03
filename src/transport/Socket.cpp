@@ -104,7 +104,7 @@ namespace vix::requests::transport
     {
       timeval tv{};
       tv.tv_sec = static_cast<long>(duration.count() / 1000);
-      tv.tv_usec = static_cast<long>((duration.count() % 1000) * 1000);
+      tv.tv_usec = static_cast<decltype(tv.tv_usec)>((duration.count() % 1000) * 1000);
       return tv;
     }
 
