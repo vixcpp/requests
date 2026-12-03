@@ -135,7 +135,7 @@ set(VIX_REQUESTS_PACKAGE_WITH_OPENSSL ON)
 set_property(TARGET vix_requests PROPERTY VIX_REQUIRES_OPENSSL ON)
 
 if(WIN32)
-  target_link_libraries(vix_requests PRIVATE ws2_32)
+  target_link_libraries(vix_requests PRIVATE ws2_32 crypt32)
 endif()
 
 set_target_properties(vix_requests PROPERTIES
