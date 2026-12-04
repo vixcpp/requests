@@ -160,6 +160,14 @@ namespace
     expect(
         vix::requests::url_decode("bad%ZZvalue") == "bad%ZZvalue",
         "invalid percent sequence should be preserved");
+
+    expect(
+        vix::requests::url_decode("bad%G0value") == "bad%G0value",
+        "invalid high hex digit should be preserved");
+
+    expect(
+        vix::requests::url_decode("bad%0Gvalue") == "bad%0Gvalue",
+        "invalid low hex digit should be preserved");
   }
 
   void test_form_url_encode_decode()

@@ -33,21 +33,21 @@ namespace vix::requests::detail
              ch == '~';
     }
 
-    [[nodiscard]] char from_hex(unsigned char ch) noexcept
+    [[nodiscard]] int from_hex(unsigned char ch) noexcept
     {
       if (ch >= '0' && ch <= '9')
       {
-        return static_cast<char>(ch - '0');
+        return ch - '0';
       }
 
       if (ch >= 'a' && ch <= 'f')
       {
-        return static_cast<char>(ch - 'a' + 10);
+        return ch - 'a' + 10;
       }
 
       if (ch >= 'A' && ch <= 'F')
       {
-        return static_cast<char>(ch - 'A' + 10);
+        return ch - 'A' + 10;
       }
 
       return -1;
@@ -104,9 +104,9 @@ namespace vix::requests::detail
 
         if (ch == '%' && index + 2 < value.size())
         {
-          const char high = from_hex(
+          const int high = from_hex(
               static_cast<unsigned char>(value[index + 1]));
-          const char low = from_hex(
+          const int low = from_hex(
               static_cast<unsigned char>(value[index + 2]));
 
           if (high >= 0 && low >= 0)
